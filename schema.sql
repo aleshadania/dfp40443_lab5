@@ -1,4 +1,4 @@
--- Lab equipment loan database
+-- Lab equipment loan databases
 CREATE DATABASE IF NOT EXISTS lab_loan
      CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE lab_loan;
