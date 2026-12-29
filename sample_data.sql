@@ -3,7 +3,7 @@ USE lab_loan;
 INSERT INTO categories (name) VALUES
     ('Rangkaian'), ('Elektronik'), ('Multimedia'), ('Perabot');
 
--- quantity = units available now
+-- quantity = units available nows
 INSERT INTO equipment (category_id, code, name, quantity) VALUES
     (1, 'NET-01', 'Penguji kabel RJ45', 6),
     (1, 'NET-02', 'Suis 8 port', 4),
