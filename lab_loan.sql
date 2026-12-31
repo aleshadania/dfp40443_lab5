@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 31, 2026 at 07:41 AM
+-- Generation Time: Dec 31, 2026 at 07:50 AM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -49,7 +49,7 @@ INSERT INTO `categories` (`id`, `name`) VALUES
 --
 
 CREATE TABLE `equipment` (
-  `equipment_id` int(11) NOT NULL,
+  `id` int(11) NOT NULL,
   `category_id` int(11) NOT NULL,
   `code` varchar(20) NOT NULL,
   `name` varchar(100) NOT NULL,
@@ -60,7 +60,7 @@ CREATE TABLE `equipment` (
 -- Dumping data for table `equipment`
 --
 
-INSERT INTO `equipment` (`equipment_id`, `category_id`, `code`, `name`, `quantity`) VALUES
+INSERT INTO `equipment` (`id`, `category_id`, `code`, `name`, `quantity`) VALUES
 (1, 1, 'NET-01', 'Penguji kabel RJ45', 6),
 (2, 1, 'NET-02', 'Suis 8 port', 4),
 (3, 1, 'NET-03', 'Penghala tanpa wayar', 3),
@@ -152,7 +152,7 @@ ALTER TABLE `categories`
 -- Indexes for table `equipment`
 --
 ALTER TABLE `equipment`
-  ADD PRIMARY KEY (`equipment_id`),
+  ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`),
   ADD KEY `category_id` (`category_id`);
 
@@ -190,7 +190,7 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `equipment`
 --
 ALTER TABLE `equipment`
-  MODIFY `equipment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `loans`
@@ -219,13 +219,13 @@ ALTER TABLE `equipment`
 --
 ALTER TABLE `loan_items`
   ADD CONSTRAINT `loan_items_ibfk_1` FOREIGN KEY (`loan_id`) REFERENCES `loans` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `loan_items_ibfk_2` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`equipment_id`);
+  ADD CONSTRAINT `loan_items_ibfk_2` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`id`);
 
 --
 -- Constraints for table `maintenance`
 --
 ALTER TABLE `maintenance`
-  ADD CONSTRAINT `maintenance_ibfk_1` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`equipment_id`);
+  ADD CONSTRAINT `maintenance_ibfk_1` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
