@@ -22,6 +22,3 @@ INSERT INTO loans (borrower_name, loan_date, returned_at) VALUES
 INSERT INTO loan_items (loan_id, equipment_id, quantity) VALUES
     (1,4,2), (1,5,1), (2,1,1), (2,2,1), (3,4,3);
 
-INSERT INTO maintenance (equipment_id, maintenance_date, notes, cost) VALUES
-    (1, '2026-11-15', 'Pemeriksaan rutin', 50.00),
-    (2, '2026-11-20', 'Penggantian kabel', 30.00);
